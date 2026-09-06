@@ -11,6 +11,7 @@ import {
   SETTINGS_FIELDS,
   SINGLETON_KEY,
   SiteSettings,
+  SOCIAL_LINKS_FIELDS,
   type CollectionKey,
 } from "../models";
 
@@ -18,6 +19,7 @@ const SINGLETON_SECTIONS = [
   ["hero", HERO_FIELDS],
   ["about", ABOUT_FIELDS],
   ["settings", SETTINGS_FIELDS],
+  ["socialLinks", SOCIAL_LINKS_FIELDS],
 ] as const;
 
 type SingletonSection = (typeof SINGLETON_SECTIONS)[number][0];
@@ -26,6 +28,7 @@ export const singletonSectionFields: Record<SingletonSection, readonly string[]>
   hero: HERO_FIELDS,
   about: ABOUT_FIELDS,
   settings: SETTINGS_FIELDS,
+  socialLinks: SOCIAL_LINKS_FIELDS,
 };
 
 export function isSingletonSection(value: string): value is SingletonSection {
@@ -79,6 +82,7 @@ export async function readSiteContent() {
     testimonials,
     faq,
     settings: singleton.settings,
+    socialLinks: singleton.socialLinks,
   };
 }
 

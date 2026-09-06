@@ -31,11 +31,20 @@ export interface GlobalSettings {
   bookingUrl: string;
 }
 
+export interface SocialLinks {
+  email: string;
+  facebook: string;
+  instagram: string;
+  tiktok: string;
+  linkedin: string;
+}
+
 export interface SiteSettingsDocument extends Document {
   key: string;
   hero: HeroContent;
   about: AboutContent;
   settings: GlobalSettings;
+  socialLinks: SocialLinks;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -70,12 +79,24 @@ const globalSettingsSchema = new Schema<GlobalSettings>(
   { _id: false },
 );
 
+const socialLinksSchema = new Schema<SocialLinks>(
+  {
+    email: { type: String, default: "", trim: true, maxlength: 320 },
+    facebook: { type: String, default: "", trim: true },
+    instagram: { type: String, default: "", trim: true },
+    tiktok: { type: String, default: "", trim: true },
+    linkedin: { type: String, default: "", trim: true },
+  },
+  { _id: false },
+);
+
 const siteSettingsSchema = new Schema<SiteSettingsDocument>(
   {
     key: { type: String, required: true, unique: true, default: SINGLETON_KEY },
     hero: { type: heroSchema, default: () => ({}) },
     about: { type: aboutSchema, default: () => ({}) },
     settings: { type: globalSettingsSchema, default: () => ({}) },
+    socialLinks: { type: socialLinksSchema, default: () => ({}) },
   },
   { timestamps: true },
 );
@@ -83,5 +104,6 @@ const siteSettingsSchema = new Schema<SiteSettingsDocument>(
 export const HERO_FIELDS = ["eyebrow", "headline", "description", "ctaText", "ctaUrl"] as const;
 export const ABOUT_FIELDS = ["title", "story", "mission", "image", "imageAlt", "signature"] as const;
 export const SETTINGS_FIELDS = ["bookingUrl"] as const;
+export const SOCIAL_LINKS_FIELDS = ["email", "facebook", "instagram", "tiktok", "linkedin"] as const;
 
 export const SiteSettings = model<SiteSettingsDocument>("SiteSettings", siteSettingsSchema);
